@@ -130,12 +130,12 @@ def generate_all_visualizations(
     print(f"      Saved: {chart2_path.name}")
 
     # -------------------------------------------------------------------------
-    # Chart 3: Top TF-IDF Features across Dataset
+    # Chart 3: Top TF-IDF Features across Dataset (separate EDA vectorizer)
     # -------------------------------------------------------------------------
     print("[3/6] Extracting and visualizing top TF-IDF N-gram features...")
-    vectorizer = TfidfVectorizer(preprocessor=clean_text, ngram_range=(1, 2), sublinear_tf=True)
-    tfidf_matrix = vectorizer.fit_transform(df["command"])
-    feature_names = np.array(vectorizer.get_feature_names_out())
+    eda_vectorizer = TfidfVectorizer(preprocessor=clean_text, ngram_range=(1, 2), sublinear_tf=True)
+    tfidf_matrix = eda_vectorizer.fit_transform(df["command"])
+    feature_names = np.array(eda_vectorizer.get_feature_names_out())
     mean_tfidf = np.asarray(tfidf_matrix.mean(axis=0)).ravel()
     top_indices = np.argsort(mean_tfidf)[::-1][:15]
 
@@ -195,11 +195,12 @@ def generate_all_visualizations(
     print(f"      Saved: {chart4_path.name}")
 
     # -------------------------------------------------------------------------
-    # Model Training & Evaluation for Charts 5 & 6
+    # Model Training & Evaluation for Charts 5 & 6 (strictly fit on X_train)
     # -------------------------------------------------------------------------
     print("Training Logistic Regression model for evaluation visualization...")
-    X_train_tfidf = vectorizer.fit_transform(X_train)
-    X_test_tfidf = vectorizer.transform(X_test)
+    model_vectorizer = TfidfVectorizer(preprocessor=clean_text, ngram_range=(1, 2), sublinear_tf=True)
+    X_train_tfidf = model_vectorizer.fit_transform(X_train)
+    X_test_tfidf = model_vectorizer.transform(X_test)
 
     clf = LogisticRegression(max_iter=1000, random_state=42, C=5.0, solver="lbfgs")
     clf.fit(X_train_tfidf, y_train)

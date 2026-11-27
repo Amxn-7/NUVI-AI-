@@ -1,0 +1,71 @@
+command,intent
+pull up google chrome,OPEN_APPLICATION
+fire up the terminal,OPEN_APPLICATION
+bring up spotify,OPEN_APPLICATION
+boot up vs code,OPEN_APPLICATION
+get discord running,OPEN_APPLICATION
+i need to use the calculator,OPEN_APPLICATION
+can you pop open file explorer,OPEN_APPLICATION
+run microsoft word,OPEN_APPLICATION
+open up ms paint,OPEN_APPLICATION
+switch on vlc player,OPEN_APPLICATION
+wheres my resume stored,FIND_FILE
+check folders for marks.csv,FIND_FILE
+help me locate my tax receipt,FIND_FILE
+i lost my presentation slides,FIND_FILE
+dig up the budget spreadsheet,FIND_FILE
+grab the path to config.json,FIND_FILE
+can you track down lecture notes,FIND_FILE
+look around for internship offer letter,FIND_FILE
+find out where docker compose is,FIND_FILE
+pull up my hall ticket,FIND_FILE
+make a fresh python script,CREATE_FILE
+set up a new todo list file,CREATE_FILE
+i need an empty markdown file,CREATE_FILE
+spin up a blank document,CREATE_FILE
+save a new text file named ideas,CREATE_FILE
+start a new scratchpad,CREATE_FILE
+put together a new file called budget.txt,CREATE_FILE
+add a file named app.py,CREATE_FILE
+create a blank readme,CREATE_FILE
+generate a new empty checklist,CREATE_FILE
+spin up my coding workspace,OPEN_WORKSPACE
+switch to machine learning environment,OPEN_WORKSPACE
+load up frontend dev setup,OPEN_WORKSPACE
+get my dsa setup ready,OPEN_WORKSPACE
+boot into study environment,OPEN_WORKSPACE
+pull up python project setup,OPEN_WORKSPACE
+prepare my backend dev space,OPEN_WORKSPACE
+open competitive programming setup,OPEN_WORKSPACE
+launch data science environment,OPEN_WORKSPACE
+start my college project setup,OPEN_WORKSPACE
+give me the tldr of report.pdf,DOCUMENT_QUERY
+what does notes.txt talk about,DOCUMENT_QUERY
+break down this research paper for me,DOCUMENT_QUERY
+pull out key points from syllabus.pdf,DOCUMENT_QUERY
+tell me the gist of readme.txt,DOCUMENT_QUERY
+read through assignment.pdf and explain,DOCUMENT_QUERY
+what are the highlights of this pdf,DOCUMENT_QUERY
+walk me through chapter 2 of the document,DOCUMENT_QUERY
+overview of the attached paper,DOCUMENT_QUERY
+explain what is inside project proposal,DOCUMENT_QUERY
+check if sample_marks.csv has empty cells,DATA_ANALYSIS
+graph the student scores,DATA_ANALYSIS
+compute mean and std of sales.csv,DATA_ANALYSIS
+inspect data quality of weather.csv,DATA_ANALYSIS
+make a chart of monthly revenue,DATA_ANALYSIS
+clean out duplicate entries in dataset.csv,DATA_ANALYSIS
+give summary stats for employee salary,DATA_ANALYSIS
+check null values in spreadsheet,DATA_ANALYSIS
+visualize distribution of grades,DATA_ANALYSIS
+run stats on marks data,DATA_ANALYSIS
+how do neural nets actually learn,GENERAL_QUESTION
+tell me about overfitting in ml,GENERAL_QUESTION
+why do we need cross validation,GENERAL_QUESTION
+who invented python language,GENERAL_QUESTION
+define supervised learning simply,GENERAL_QUESTION
+difference between precision and recall,GENERAL_QUESTION
+what does logistic regression do,GENERAL_QUESTION
+can you explain big o notation,GENERAL_QUESTION
+how does git version control work,GENERAL_QUESTION
+why use tf idf for text,GENERAL_QUESTION
