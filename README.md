@@ -363,3 +363,21 @@ When presenting NUVI for a college project evaluation or viva, you can discuss t
 6. **Exploratory Data Analysis (EDA)**: The role of Pandas in assessing data distribution and data cleanliness.
 7. **Safe Data Cleaning**: Handling missing values via median/mode imputation and the principle of preserving raw source data integrity.
 8. **Uncertainty & Confidence Thresholds**: How probability estimation ($P(\text{Intent} \mid \text{Input})$) enables an agent to distinguish between certain commands and ambiguous inputs, asking for clarification when appropriate.
+
+---
+
+## 13. Extended ML Syllabus Modules
+
+NUVI also includes modular demonstrations covering additional Machine Learning syllabus topics (see [ML_SYLLABUS_DOCUMENTATION.md](ML_SYLLABUS_DOCUMENTATION.md) for formulas, datasets, and sample outputs):
+
+- **Unsupervised Clustering** (`ml/clustering.py`): K-Means, Hierarchical (`AgglomerativeClustering`), DBSCAN, and Silhouette Score (`python -m ml.clustering` or command `run clustering demo`).
+- **Association Rule Learning** (`ml/association_rules.py`): Apriori, FP-Growth, Market Basket Analysis with Support, Confidence, and Lift (`python -m ml.association_rules` or command `run association rules demo`).
+- **Recommendation System** (`ml/recommendation.py`): Explainable app recommendations from mined rules (`python -m ml.recommendation` or command `recommend apps for VS Code`).
+- **Dimensionality Reduction** (`ml/dimensionality_reduction.py`): PCA with explained/cumulative variance & 2D scatter plots, plus sparse TF-IDF `TruncatedSVD` (`python -m ml.dimensionality_reduction` or command `run pca demo`).
+- **Reinforcement Learning** (`ml/reinforcement_learning.py`): 5×5 Grid World Q-Learning agent & RL applications (`python -m ml.reinforcement_learning` or commands `run q-learning demo`, `rl applications`).
+- **Comparative Study & Ethical AI** (`ml/ml_comparison.py`, `ml/ethical_ai.py`): Paradigm comparison, AI Bias, Privacy, XAI, Responsible AI, and Future ML Trends (`ml comparison`, `ethical ai`).
+
+Verify all extended ML modules with:
+```powershell
+python test_ml_syllabus.py
+```

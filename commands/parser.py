@@ -167,6 +167,30 @@ def _answer_educational_question(query: str) -> str:
         return "Data Cleaning prepares raw data for analysis by handling missing values (via imputation), removing duplicate rows, and eliminating corrupt records."
     elif "who are you" in q or "what is nuvi" in q or "hello" in q or "hi" in q:
         return "Hello! I am NUVI, an Intelligent AI Desktop Assistant powered by Supervised Machine Learning (TF-IDF + Logistic Regression) and Python automation."
+    elif any(k in q for k in ["unsupervised", "clustering", "k means", "k-means", "dbscan", "hierarchical", "silhouette"]):
+        from ml.clustering import get_clustering_overview
+        return get_clustering_overview()
+    elif any(k in q for k in ["association rule", "apriori", "fp-growth", "fpgrowth", "market basket"]):
+        from ml.association_rules import get_association_overview
+        return get_association_overview()
+    elif "recommendation" in q or "recommender" in q:
+        return (
+            "A Recommendation System suggests relevant items (such as desktop apps) using patterns in user history. "
+            "In NUVI, ml/recommendation.py uses Apriori/FP-Growth association rules (Support, Confidence, Lift) "
+            "to recommend co-occurring applications. Try: 'recommend apps for VS Code'."
+        )
+    elif any(k in q for k in ["pca", "principal component", "dimensionality reduction", "truncated svd"]):
+        from ml.dimensionality_reduction import get_pca_overview
+        return get_pca_overview()
+    elif any(k in q for k in ["reinforcement learning", "q-learning", "q learning", "grid world"]):
+        from ml.reinforcement_learning import get_rl_applications
+        return (
+            "Reinforcement Learning trains an agent through trial-and-error rewards in an environment (State, Action, Reward, Q-table).\n"
+            "Try 'run q-learning demo' to watch NUVI's 5x5 Grid World agent learn.\n\n" + get_rl_applications()
+        )
+    elif any(k in q for k in ["ai bias", "data privacy", "explainable ai", "responsible ai", "human supervision", "future trend", "autonomous ai agent", "generative ai"]):
+        from ml.ethical_ai import get_ethical_ai_report
+        return get_ethical_ai_report(q)
     else:
         return f"NUVI understood: '{query}'. (Set OPENROUTER_API_KEY in .env for open-ended generative AI answers)."
 
@@ -266,6 +290,69 @@ def _execute_intent(intent: str, command: str, raw: str, cleaned: str) -> str:
     return f"Intent '{intent}' recognized, but no matching actuator is configured."
 
 
+def _handle_ml_syllabus_command(raw_lower: str) -> Optional[str]:
+    """
+    Lazy-loaded router for explicit NUVI ML syllabus demonstration commands.
+    Returns None for all normal assistant commands so existing behavior is unchanged.
+    """
+    if any(p in raw_lower for p in ["ml demos", "ml syllabus", "list ml modules"]):
+        return (
+            "NUVI ML Syllabus Demonstrations:\n"
+            "  - 'run clustering demo'      : K-Means, Hierarchical, DBSCAN + Silhouette Score\n"
+            "  - 'run association rules'    : Apriori, FP-Growth, Market Basket Analysis\n"
+            "  - 'recommend apps for VS Code': Explainable App Recommendations\n"
+            "  - 'run pca demo'             : PCA + Sparse TF-IDF TruncatedSVD\n"
+            "  - 'run q-learning demo'      : 5x5 Grid World Q-Learning Agent\n"
+            "  - 'rl applications'          : RL in Robotics, Gaming, Autonomous Vehicles\n"
+            "  - 'ml comparison'            : Supervised vs Unsupervised vs Reinforcement\n"
+            "  - 'ethical ai'               : Ethics, XAI, Responsible AI & Future Trends"
+        )
+
+    if any(p in raw_lower for p in ["run clustering", "clustering demo", "kmeans demo", "dbscan demo", "hierarchical clustering demo"]):
+        from ml.clustering import get_clustering_overview, run_clustering_comparison
+        res = run_clustering_comparison()
+        return f"{get_clustering_overview()}\n\n{res['report']}"
+
+    if any(p in raw_lower for p in ["run association", "association rules demo", "market basket", "apriori demo", "fp-growth demo", "fpgrowth demo"]):
+        from ml.association_rules import get_association_overview, run_association_rule_analysis
+        res = run_association_rule_analysis()
+        return f"{get_association_overview()}\n\n{res['report']}"
+
+    if any(p in raw_lower for p in ["recommend apps", "app recommendation", "suggest apps"]) or raw_lower.startswith("recommend for "):
+        from ml.recommendation import recommend_applications
+        match = re.search(r"\bfor\s+(.+)$", raw_lower)
+        apps_query = match.group(1).strip() if match else "VS Code"
+        return recommend_applications(apps_query)["report"]
+
+    if any(p in raw_lower for p in ["run pca", "pca demo", "dimensionality reduction demo"]):
+        from ml.dimensionality_reduction import get_pca_overview, run_pca_analysis, run_tfidf_truncated_svd
+        pca_res = run_pca_analysis()
+        svd_res = run_tfidf_truncated_svd()
+        return f"{get_pca_overview()}\n\n{pca_res['report']}\n\n{svd_res['report']}"
+
+    if any(p in raw_lower for p in ["truncated svd demo", "run truncated svd"]):
+        from ml.dimensionality_reduction import run_tfidf_truncated_svd
+        return run_tfidf_truncated_svd()["report"]
+
+    if any(p in raw_lower for p in ["run q-learning", "run q learning", "q-learning demo", "q learning demo", "grid world demo", "reinforcement learning demo"]):
+        from ml.reinforcement_learning import run_q_learning_demo
+        return run_q_learning_demo()["report"]
+
+    if any(p in raw_lower for p in ["rl applications", "reinforcement learning applications"]):
+        from ml.reinforcement_learning import get_rl_applications
+        return get_rl_applications()
+
+    if any(p in raw_lower for p in ["ml comparison", "compare ml", "compare machine learning", "comparative study of machine learning"]):
+        from ml.ml_comparison import get_ml_comparison_report
+        return get_ml_comparison_report()
+
+    if any(p in raw_lower for p in ["ethical ai", "ai ethics", "ethical considerations", "future trends in ml", "future trends in ai"]):
+        from ml.ethical_ai import get_ethical_ai_report
+        return get_ethical_ai_report()
+
+    return None
+
+
 def parse_and_execute(command: str) -> str:
     """
     Main entry point for command processing in NUVI.
@@ -288,6 +375,12 @@ def parse_and_execute(command: str) -> str:
     if any(cleaned.startswith(w) for w in ["write ", "generate ", "draft ", "compose "]):
         _log_command_history(raw, "AI_WRITER", 1.0)
         return write_file_ai(raw)
+
+    # 1b. Lazy-loaded ML Syllabus Demonstrations (no startup overhead)
+    syllabus_reply = _handle_ml_syllabus_command(raw_lower)
+    if syllabus_reply is not None:
+        _log_command_history(raw, "ML_SYLLABUS_DEMO", 1.0)
+        return syllabus_reply
 
     # 2. ML Intent Classification
     try:

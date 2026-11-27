@@ -97,7 +97,6 @@ open dsa workspace,OPEN_WORKSPACE,0.9039,2026-09-09 15:34:49
 normalisation,GENERAL_QUESTION,0.2014,2026-09-09 15:35:40
 joke on potato,GENERAL_QUESTION,0.3351,2026-09-09 15:35:51
 dsa,OPEN_WORKSPACE,0.3862,2026-09-09 15:38:38
-randi video,GENERAL_QUESTION,0.2014,2026-09-09 15:38:43
 visualize C:\Users\acer\Documents\DesktopCompanion\NUVI (AI)\data\commands.csv,DATA_ANALYSIS,0.7579,2026-09-09 20:36:33
 visualize commands.csv,DATA_ANALYSIS,0.8559,2026-09-09 20:37:04
 how does random forest algorithm work,GENERAL_QUESTION,0.8087,2026-09-09 20:38:07
@@ -122,3 +121,20 @@ show me a graph of weather_sensor_data.csv,DATA_ANALYSIS,0.9023,2026-09-09 22:45
 create new file notes.txt,CREATE_FILE,0.9185,2026-09-09 22:47:21
 write a python script to calculate factorial called demo_factorial.py,AI_WRITER,1.0000,2026-09-09 22:47:58
 write a python script for binary search to sort.py,AI_WRITER,1.0000,2026-09-09 22:49:46
+hello,GENERAL_QUESTION,0.3414,2026-09-10 09:23:42
+?,GENERAL_QUESTION,0.0000,2026-09-10 09:23:50
+how to make kadhi chawal,GENERAL_QUESTION,0.3814,2026-09-10 09:24:02
+Power share price,GENERAL_QUESTION,0.2015,2026-09-10 09:26:33
+open task manager,OPEN_APPLICATION,0.7926,2026-09-10 09:26:34
+open whatsapp,OPEN_APPLICATION,0.8501,2026-09-10 09:26:57
+analyze,DATA_ANALYSIS,0.4516,2026-11-27 12:31:56
+ml demos,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:19
+run clustering demo,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:21
+run association rules demo,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:21
+recommend apps for VS Code,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:22
+run pca demo,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:24
+run q-learning demo,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:25
+rl applications,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:25
+ml comparison,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:25
+ethical ai,ML_SYLLABUS_DEMO,1.0000,2026-11-27 12:37:25
+analyze,DATA_ANALYSIS,0.4516,2026-11-27 12:37:33
